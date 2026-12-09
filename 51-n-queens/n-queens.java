@@ -2,10 +2,12 @@ class Solution {
 
     public List<List<String>> solveNQueens(int chessBoardSize) {
         boolean[][] board = new boolean[chessBoardSize][chessBoardSize];
-        return placeQueens(board, 0);
+        List<List<String>> answers = new ArrayList<>();
+        placeQueens(board, 0, answers);
+        return answers;
     }
 
-    private List<List<String>> placeQueens(boolean[][] board, int row) {
+    private void placeQueens(boolean[][] board, int row, List<List<String>> answers) {
         if(row == board.length){
             List<String> answer = new ArrayList<>();
             for(boolean[] array : board){
@@ -18,24 +20,17 @@ class Solution {
                 }
                 answer.add(chessRow);
             }
-            List<List<String>> answers = new ArrayList<>();
             answers.add(answer);
-            return answers;
+            return;
         }
         List<List<String>> finalAnswer = new ArrayList<>();
         for(int i = 0;i<board[row].length;i++){
             if(canPlaceQueen(board, row, i)){
                 board[row][i] = true;
-                List<List<String>> answer = placeQueens(board, row + 1);
-                if(!answer.isEmpty()){
-                    finalAnswer.addAll(answer);
-                }
+                placeQueens(board, row + 1, answers);
                 board[row][i] = false;
             }
         }
-        
-        return finalAnswer;
-
     }
 
     private boolean canPlaceQueen (boolean[][] board, int row, int col){
