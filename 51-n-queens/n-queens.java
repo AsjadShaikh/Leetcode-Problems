@@ -38,18 +38,6 @@ class Solution {
 
     }
 
-    private void display(boolean[][] board) {
-        for(boolean[] array : board){
-            for (boolean item : array){
-                if (item)
-                    System.out.print("[Q] ");
-                else
-                    System.out.print("[ ] ");
-            }
-            System.out.println();
-        }
-    }
-
     private boolean canPlaceQueen (boolean[][] board, int row, int col){
         //checking if any queen is placed in the same column above
         for(int i = 0;i<row;i++){
