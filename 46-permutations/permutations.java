@@ -1,32 +1,28 @@
 class Solution {
     public List<List<Integer>> permute(int[] nums) {
-        List<List<Integer>> answer = new ArrayList<>();
-        helper(nums,0,answer, new ArrayList<>());
-        return answer;
+        boolean[] visited = new boolean[nums.length];
+        List<List<Integer>> result = new ArrayList<>();
+        helper(nums, result, new ArrayList<>(), visited);
+        return result;
     }
 
-    public void helper(int[] nums, int index, List<List<Integer>> answers, List<Integer> current){
-
-        if(index==nums.length){
-            answers.add(current);
-            return;
-        }
-        int size = current.size();
-        for(int i = 0;i<=size;i++){
-            int num = nums[index];
-
-            List<Integer> answer = new ArrayList<>();
-            List<Integer> left = current.subList(0,i);
-            List<Integer> right = current.subList(i,size);
-
-            answer.addAll(left);
-            answer.add(num);
-            answer.addAll(right);
-            helper(nums, index+1, answers, answer);
+    public void helper(int[] nums, List<List<Integer>> result, List<Integer> answer, boolean[] visited){
+        
+        if(nums.length == answer.size()){
+            result.add(new ArrayList<>(answer));
         }
 
+        for(int i = 0;i<nums.length;i++){
+            if(visited[i]) 
+                continue;
+            answer.add(nums[i]);
+            visited[i] = true;
 
+            helper(nums, result, answer, visited);
 
+            answer.remove(answer.size() - 1);
+            visited[i] = false;
 
-    }
+        }
+    } 
 }
